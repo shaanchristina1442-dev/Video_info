@@ -1,11 +1,32 @@
 const electron = require('electron');
+const ffmpeg = require('fluent-ffmpeg');
 const {app, BrowserWindow} = electron;
+const remote = require('electron/remote/main');
+remote.initalize();
 // const app = electron.app;
 
 app.on('ready', function(){
     // console.log("App is now ready");
-    const mainWindow = BrowserWindow({});
-    mainWindow.loadUrl(`file://${__dirname}/index.html`)
+    const mainWindow = BrowserWindow({
+        height:800,
+        width:1000,
+        webPreferences:{
+            nodeIntegration:true,
+            contextIsolation:false,
+            enableRemoteModule:true
+            
+        }
+    });
+    remote.enable(mainWindow.webContents);
+    mainWindow.loadURL(`file://${__dirname}/index.html`)
+});
+
+ipcMain.on('video:submit', (event, path)=> {
+    ffmpeg.ffprobe(path, (err, metadata) => {
+        const duration = metadata.format.duration;
+        console.log("Video duration is ", metadata.format.duration);
+        event.reply("video:durationanalayzed", duration);
+    });
 });
 
 

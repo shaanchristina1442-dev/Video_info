@@ -10,6 +10,7 @@
     "electron": "electron ."
   },
   "dependencies": {
-    "electron": "^45.6.2"
+    "electron": "^45.6.2",
+    "fluent-ffmpeg": "^2.1.3"
   }
 }
