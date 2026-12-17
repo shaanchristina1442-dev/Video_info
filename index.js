@@ -1,8 +1,8 @@
 const electron = require('electron');
 const ffmpeg = require('fluent-ffmpeg');
-const {app, BrowserWindow} = electron;
-const remote = require('electron/remote/main');
-remote.initalize();
+const {app, BrowserWindow, icpMain} = electron;
+const remote = require('@electron/remote/main');
+remote.initialize();
 // const app = electron.app;
 
 app.on('ready', function(){

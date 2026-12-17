@@ -7,8 +7,6 @@
     <h1>Video Info</h1>
     <button id="selectFile">Select a video file</button>
     <h2 id="results"></h2>
-</body>
-</html>
 <script>
     const electron = require('electron');
     const {ipcRenderer} = electron;
@@ -18,7 +16,7 @@
         const result = await dialog.showOpenDialog(
             {
                 properties: ['openFile'],
-                filter: [
+                filters: [
                     {
                         name:"Videos",
                         extensions:["mkv", "avi", "mp4", "mov", "wmv"]
@@ -36,3 +34,5 @@
         document.getElementById('results').textContent=`Video Duration: ${duration}`;
     });
 </script>
+</body>
+</html>
