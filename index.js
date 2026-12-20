@@ -1,13 +1,13 @@
 const electron = require('electron');
 const ffmpeg = require('fluent-ffmpeg');
-const {app, BrowserWindow, icpMain} = electron;
+const {app, BrowserWindow, ipcMain} = electron;
 const remote = require('@electron/remote/main');
 remote.initialize();
 // const app = electron.app;
 
 app.on('ready', function(){
     // console.log("App is now ready");
-    const mainWindow = BrowserWindow({
+    const mainWindow = new BrowserWindow({
         height:800,
         width:1000,
         webPreferences:{
