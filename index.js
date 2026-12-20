@@ -1,5 +1,6 @@
 const electron = require('electron');
 const ffmpeg = require('fluent-ffmpeg');
+ffmpeg.setFfprobePath(require('ffprobe-static'));
 const {app, BrowserWindow, ipcMain} = electron;
 const remote = require('@electron/remote/main');
 remote.initialize();
