@@ -1,38 +1,37 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Document</title>
+    <title>Video Info</title>
 </head>
 <body>
     <h1>Video Info</h1>
     <button id="selectFile">Select a video file</button>
     <h2 id="results"></h2>
-<script>
-    const electron = require('electron');
-    const {ipcRenderer} = electron;
-    const remote = require('@electron/remote');
-    const {dialog} = remote;
-    document.getElementById("selectFile").addEventListener("click", async ()=>{
-        const result = await dialog.showOpenDialog(
-            {
+
+    <script>
+        const NAME = "Shaan";
+
+        const { ipcRenderer } = require('electron');
+        const { dialog } = require('@electron/remote');
+
+        document.getElementById("selectFile").addEventListener("click", async () => {
+            const result = await dialog.showOpenDialog({
                 properties: ['openFile'],
                 filters: [
-                    {
-                        name:"Videos",
-                        extensions:["mkv", "avi", "mp4", "mov", "wmv"]
-                    }
+                    { name: "Videos", extensions: ["mkv", "avi", "mp4", "mov", "wmv"] }
                 ]
+            });
+            if (!result.canceled && result.filePaths.length > 0) {
+                const filePath = result.filePaths[0];
+                console.log("Selected File: ", filePath);
+                ipcRenderer.send('video:submit', filePath);
             }
-        );
-        if(!result.canceled && result.filePaths.length >0){
-            const filePath = result.filePaths[0];
-            ipcRenderer.send('video:submit', filePath);
-            console.log("Selected File: ", filePath);
-        }
-    });
-    ipcRenderer.on('video:durationAnalyzed', (event, duration)=>{
-        document.getElementById('results').textContent=`Video Duration: ${duration}`;
-    });
-</script>
+        });
+
+        ipcRenderer.on('video:durationAnalyzed', (event, duration) => {
+            document.getElementById('results').textContent =
+                `${NAME}'s Video was ${duration.toFixed(2)} seconds`;
+        });
+    </script>
 </body>
 </html>
